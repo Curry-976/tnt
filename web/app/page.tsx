@@ -6,7 +6,9 @@ import { badgeColorStyle } from "@/lib/badge-colors";
 import { CartQuickAddButton } from "@/components/CartQuickAddButton";
 
 export default async function HomePage() {
-  const homeProducts = (await getAllProducts()).filter((p) => p.season === "ete").slice(0, 5);
+  // Every visible jersey, in the order set in Studio (orderRank). The grid
+  // wraps onto as many rows as needed.
+  const homeProducts = await getAllProducts();
 
   return (
     <>
